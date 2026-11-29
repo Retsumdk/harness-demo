@@ -51,3 +51,7 @@ that fallback document still carries relative asset paths.
 
 A browser with ES modules and `localStorage`. Nothing else — no runtime, no API key, and no
 network calls beyond the bundle itself.
+
+## License
+
+[MIT](LICENSE) © Retsumdk
