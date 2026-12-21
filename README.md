@@ -1,6 +1,8 @@
 # Demo build — HARNESS
 
-Built bundle for the live demo. Source lives in the private client repo.
+Built bundle for the live demo. **Source, server and CLI:**
+[Retsumdk/harness](https://github.com/Retsumdk/harness) — this repository carries only the
+built static files.
 
 ---
 
@@ -23,6 +25,22 @@ needs no server and no sign-up. Two consequences follow from that and are expect
   `/tool fs.list {}` in chat and it calls a real workspace tool, so the tool loop is visible.
 - Files you create are gone after a reload; conversations, agents and their runs survive,
   because they are held in `localStorage`.
+
+## Get the full app (not the demo build)
+
+The demo runs the client against an in-tab kernel over in-memory storage, so it cannot save
+a file to disk, call a real model, or run an agent on a schedule. For that, run HARNESS itself:
+
+```bash
+git clone https://github.com/Retsumdk/harness.git
+cd harness
+bun install
+bun run build:web
+HARNESS_TOKEN=dev-token bun run start
+```
+
+Open <http://localhost:8787> and paste `dev-token`. Source, docs, the CLI, the plugin API and
+the issue tracker are all in **[Retsumdk/harness](https://github.com/Retsumdk/harness)**.
 
 ## Serve it locally
 
